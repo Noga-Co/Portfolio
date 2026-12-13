@@ -379,10 +379,10 @@ a:hover { text-decoration-thickness: 3px; }
   view-transition-name: top-bar;
 }
 
-/* How long the fade takes (0.3s = 0.3 seconds). Make it bigger for a slower fade. */
+/* How long the fade takes (0.15s = 0.15 seconds). Make it bigger for a slower fade. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.3s;
+  animation-duration: 0.15s;
 }
 
 /* Visitors who asked their computer for less motion get no fade */
