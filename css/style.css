@@ -364,3 +364,30 @@ a:hover { text-decoration-thickness: 3px; }
   .site-name { font-size: 34px; }
   .about h1 { font-size: 40px; }
 }
+
+/* ---------- 9. Fade between pages ----------
+   When you click from one page to the other, the old content fades out
+   and the new content fades in. Works in Chrome, Edge and Safari; other
+   browsers simply switch pages instantly, like before. */
+@view-transition {
+  navigation: auto;
+}
+
+/* The top bar (name + menu) is the same on both pages, so it stays still
+   instead of fading */
+.top-bar {
+  view-transition-name: top-bar;
+}
+
+/* How long the fade takes (0.3s = 0.3 seconds). Make it bigger for a slower fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+/* Visitors who asked their computer for less motion get no fade */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
